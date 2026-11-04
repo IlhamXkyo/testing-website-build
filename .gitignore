@@ -1,0 +1,7 @@
+node_modules/
+dist/
+fortune-cookie-mograph/
+video_analysis/
+*.png
+.DS_Store
+*.log
