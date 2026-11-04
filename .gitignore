@@ -2,6 +2,14 @@ node_modules/
 dist/
 fortune-cookie-mograph/
 video_analysis/
-*.png
+audit-desktop.png
+audit-mobile.png
+take-screenshot.cjs
+verify-site.cjs
+report_builder/
+*.docx
+DESIGN.md
+RESEARCH.md
+preview-full.png
 .DS_Store
 *.log

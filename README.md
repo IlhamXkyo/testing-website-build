@@ -2,6 +2,8 @@
 
 Website interaktif modern yang memadukan linimasa kisah perjalanan (*Interactive Story*) dan katalog portofolio proyek terintegrasi dari GitHub (@IlhamXkyo).
 
+![Pratinjau Situs](./preview.png)
+
 ## Fitur Utama
 
 - **Ambient Mesh Gradient Background**: Latar belakang putih responsif dengan pendaran gradasi dinamis yang menyatu dengan tema.
