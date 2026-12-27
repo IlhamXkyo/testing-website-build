@@ -1,16 +1,13 @@
 {
-  "name": "atelier-virtanen",
+  "name": "testing-website-build",
   "version": "1.0.0",
-  "description": "Atelier Virtanen — Astronomical Horology & Deep-Sky Observatory",
+  "private": true,
+  "description": "Archived experimental interactive story and portfolio prototype.",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173 --host",
     "build": "vite build",
     "preview": "vite preview"
-  },
-  "dependencies": {
-    "gsap": "^3.12.7",
-    "lenis": "^1.1.20"
   },
   "devDependencies": {
     "vite": "^8.3.5"

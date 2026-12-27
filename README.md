@@ -1,24 +1,20 @@
-# Testing Website Build
+# testing-website-build (Archived)
 
-Website interaktif modern yang memadukan linimasa kisah perjalanan (*Interactive Story*) dan katalog portofolio proyek terintegrasi dari GitHub (@IlhamXkyo).
+Repositori eksperimen prototipe portofolio lama. Proyek ini sudah diarsipkan dan digantikan oleh [IlhamXkyo.github.io](https://github.com/IlhamXkyo/IlhamXkyo.github.io) ([ilhamxkyo.github.io](https://ilhamxkyo.github.io)).
 
 ![Pratinjau Situs](./preview.png)
 
-## Fitur Utama
+## Catatan
 
-- **Ambient Mesh Gradient Background**: Latar belakang putih responsif dengan pendaran gradasi dinamis yang menyatu dengan tema.
-- **Dynamic Theme Switcher**: 4 palet tema (*Indigo Aurora*, *Ocean Cyan*, *Emerald Flow*, *Midnight Slate*).
-- **Interactive Particle Constellation**: Partikel interaktif pada kanvas pembuka yang mengikuti gerakan kursor.
-- **3D Perspective Tilt**: Efek kemiringan 3D gyroskopik pada kartu cerita dan kartu portofolio.
-- **Pencarian Proyek Waktu Nyata**: Filter kategori (*Tooling*, *Simulation*, *AI & Audio*, *Web*) dan bilah pencarian instan.
-- **Konsol Developer Mini (CLI)**: Terminal interaktif bawaan untuk navigasi cepat via keyboard (`Ctrl + K`).
-- **Papan Reaksi Interaktif**: Reaksi mikro pengunjung dengan animasi semburan emoji dan haptic audio.
+- Arsip eksperimen saja, tidak lagi dipelihara aktif.
+- Mini terminal CLI sudah diperbaiki agar memakai `textContent` / DOM API aman (menutup celah DOM XSS).
+- `package.json` sudah diselaraskan dengan nama repositori ini.
 
-## Menjalankan Proyek
+## Menjalankan Lokal (Referensi)
 
 ```bash
-# Menjalankan server lokal
+npm install
 npm run dev
 ```
 
-Buka peramban di `http://localhost:5173/`.
+Buka `http://localhost:5173/`.

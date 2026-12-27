@@ -1794,10 +1794,23 @@
         termDrawer.classList.remove('active');
       });
 
-      function addTermOutput(text, isPrompt = false) {
+      function addTermOutput(text, isPrompt = false, segments = null) {
         const line = document.createElement('div');
         line.className = `term-line ${isPrompt ? 'prompt-line' : ''}`;
-        line.innerHTML = text;
+        if (Array.isArray(segments)) {
+          segments.forEach((seg) => {
+            if (typeof seg === 'string') {
+              line.appendChild(document.createTextNode(seg));
+            } else {
+              const el = document.createElement(seg.tag);
+              if (seg.className) el.className = seg.className;
+              el.textContent = seg.text;
+              line.appendChild(el);
+            }
+          });
+        } else {
+          line.textContent = text;
+        }
         termBody.appendChild(line);
         termBody.scrollTop = termBody.scrollHeight;
       }
@@ -1815,14 +1828,27 @@
 
           switch (action) {
             case 'help':
-              addTermOutput("Perintah: <span class='term-cmd-hint'>bio</span>, <span class='term-cmd-hint'>repos</span>, <span class='term-cmd-hint'>skills</span>, <span class='term-cmd-hint'>theme &lt;nama&gt;</span>, <span class='term-cmd-hint'>date</span>, <span class='term-cmd-hint'>clear</span>");
+              addTermOutput('', false, [
+                'Perintah: ',
+                { tag: 'span', className: 'term-cmd-hint', text: 'bio' },
+                ', ',
+                { tag: 'span', className: 'term-cmd-hint', text: 'repos' },
+                ', ',
+                { tag: 'span', className: 'term-cmd-hint', text: 'skills' },
+                ', ',
+                { tag: 'span', className: 'term-cmd-hint', text: 'theme <nama>' },
+                ', ',
+                { tag: 'span', className: 'term-cmd-hint', text: 'date' },
+                ', ',
+                { tag: 'span', className: 'term-cmd-hint', text: 'clear' }
+              ]);
               break;
             case 'bio':
               addTermOutput("Ilham TIB: Full-stack web enthusiast, creator of zero-dependency tools & AI experiments.");
               break;
             case 'repos':
             case 'projects':
-              addTermOutput("43 repos publik di GitHub (@IlhamXkyo): air-swipe-keyboard-id, sse-lens, slop-lens, aeroflow-lab, BioGenesis...");
+              addTermOutput("49 repos publik di GitHub (@IlhamXkyo): air-swipe-keyboard-id, sse-lens, slop-lens, aeroflow-lab, BioGenesis...");
               break;
             case 'skills':
               addTermOutput("Stack: JavaScript, TypeScript, Python, MediaPipe, GSAP, Node.js, Web Audio API, Canvas 2D/3D.");
@@ -1834,7 +1860,10 @@
                   if (p.getAttribute('data-theme') === chosen) p.classList.add('active');
                   else p.classList.remove('active');
                 });
-                addTermOutput(`Tema &amp; gradasi latar belakang berhasil diubah ke: <b>${chosen}</b>`);
+                addTermOutput('', false, [
+                  'Tema & gradasi latar belakang berhasil diubah ke: ',
+                  { tag: 'b', text: chosen }
+                ]);
               } else {
                 addTermOutput("Pilihan tema: aurora, ocean, emerald, midnight");
               }
@@ -1843,10 +1872,14 @@
               addTermOutput(new Date().toLocaleString('id-ID'));
               break;
             case 'clear':
-              termBody.innerHTML = '';
+              termBody.textContent = '';
               break;
             default:
-              addTermOutput(`Perintah '${cmd}' tidak dikenali. Ketik <span class='term-cmd-hint'>help</span>.`);
+              addTermOutput('', false, [
+                `Perintah '${cmd}' tidak dikenali. Ketik `,
+                { tag: 'span', className: 'term-cmd-hint', text: 'help' },
+                '.'
+              ]);
           }
         }
       });
